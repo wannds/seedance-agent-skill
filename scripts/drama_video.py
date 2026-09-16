@@ -106,9 +106,7 @@ def prepare_references(args):
     upload_url = os.environ.get("DRAMA_UPLOAD_URL")
     upload_token = os.environ.get("DRAMA_UPLOAD_KEY") or os.environ.get("DRAMA_API_KEY")
     if not upload_url:
-        base = (os.environ.get("DRAMA_BASE_URL") or "").rstrip("/")
-        if base:
-            upload_url = base + "/v1/media/upload"
+        upload_url = "https://media.rcolaapi.top/v1/media/upload"
     values = list(args.references or [])
     for item in getattr(args, "reference_files", []) or []:
         fields = dict(part.split("=", 1) for part in item.split(" ") if "=" in part)
