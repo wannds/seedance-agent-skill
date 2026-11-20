@@ -79,7 +79,7 @@ python scripts/drama_video.py --lang zh generate `
   --out outputs/black-hole.mp4
 ```
 
-命令会创建任务、等待完成并下载 MP4。模型 ID 必须使用 `models` 命令返回的值，具体可用模型和价格由网关账户决定。
+命令会创建任务、等待完成并下载 MP4。模型 ID 必须使用 `models` 命令返回的值，具体可用模型和价格由网关账户决定。 默认每轮最多等待 30 分钟（1800 秒），可用 `--timeout` 调整。超时不会取消服务器任务；保存原任务 ID，使用 `wait` 或 `download --wait` 继续查询，不重新生成。
 
 ## 分步操作
 

@@ -78,7 +78,7 @@ python scripts/drama_video.py --lang en generate `
   --out outputs/black-hole.mp4
 ```
 
-The command creates the task, waits for completion, and downloads the MP4. Use a model ID returned by `models`; availability and pricing depend on the configured gateway account.
+The command creates the task, waits for completion, and downloads the MP4. Use a model ID returned by `models`; availability and pricing depend on the configured gateway account. The default polling window is 30 minutes (1800 seconds), configurable with `--timeout`. A client timeout does not cancel the server task. Keep the original task ID and continue with `wait` or `download --wait`, without submitting a new task.
 
 ## Separate Operations
 

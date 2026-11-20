@@ -68,7 +68,7 @@ Do not send local paths, raw Base64, or Data URIs unless the configured gateway 
 2. Upload local references, if any, with `DRAMA_UPLOAD_URL`.
 3. Create a task with JSON `POST /v1/videos`.
 4. Save the public `id` from the response.
-5. Poll `GET /v1/videos/{id}` every 3–5 seconds.
+5. Poll `GET /v1/videos/{id}` every 3–5 seconds. The default polling window is 1800 seconds (30 minutes). If it expires, keep the same task ID and resume with `wait` or `download --wait`; do not create a replacement task. The server task is not cancelled by a client timeout.
 6. Download only after `status` is `completed` using `GET /v1/videos/{id}/content`.
 
 Never use an upstream vendor URL, upstream key, internal task id, or metadata URL. Do not repeat `POST /v1/videos` after a timeout until the task state has been checked, because creation is not idempotent.

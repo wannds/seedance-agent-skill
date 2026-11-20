@@ -250,7 +250,7 @@ def build_parser():
     generate_parser = sub.add_parser("generate", parents=[common], help=text("create, poll, and download", "创建、轮询并下载"))
     generate_parser.add_argument("--out", default="output.mp4", help=text("output MP4 path", "输出 MP4 路径"))
     generate_parser.add_argument("--interval", type=int, default=4, help=text("poll interval", "轮询间隔"))
-    generate_parser.add_argument("--timeout", type=int, default=900, help=text("timeout in seconds", "超时秒数"))
+    generate_parser.add_argument("--timeout", type=int, default=1800, help=text("timeout in seconds", "超时秒数"))
     generate_parser.set_defaults(func=generate)
 
     wait_parser = sub.add_parser("wait", help=text("poll a task", "轮询任务"))
@@ -258,7 +258,7 @@ def build_parser():
     wait_parser.add_argument("--model")
     wait_parser.add_argument("--lang", choices=["en", "zh"], default=argparse.SUPPRESS, help=text("output language", "输出语言"))
     wait_parser.add_argument("--interval", type=int, default=4)
-    wait_parser.add_argument("--timeout", type=int, default=900)
+    wait_parser.add_argument("--timeout", type=int, default=1800)
     wait_parser.set_defaults(func=poll)
 
     download_parser = sub.add_parser("download", help=text("download a completed task", "下载已完成任务"))
@@ -268,7 +268,7 @@ def build_parser():
     download_parser.add_argument("--out", default="output.mp4", help=text("output MP4 path", "输出 MP4 路径"))
     download_parser.add_argument("--wait", action="store_true")
     download_parser.add_argument("--interval", type=int, default=4)
-    download_parser.add_argument("--timeout", type=int, default=900)
+    download_parser.add_argument("--timeout", type=int, default=1800)
     download_parser.set_defaults(func=download)
     models_parser = sub.add_parser("models", help=text("list available models", "列出可用模型"))
     models_parser.add_argument("--model")
