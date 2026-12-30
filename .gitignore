@@ -1,0 +1,8 @@
+.env
+.env.*
+*.task.json
+*.mp4
+*.part
+__pycache__/
+*.py[cod]
+.venv/

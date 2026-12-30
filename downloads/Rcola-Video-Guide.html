@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rcola · 视频 API 与 Agent 接入指南</title><style>body{font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;color:#213650;margin:0 auto;max-width:1060px;padding:4vw;overflow-wrap:anywhere}header{color:#006455;font-weight:700;font-size:13px;letter-spacing:2px}h1{font-size:clamp(26px,4vw,40px);line-height:1.36;color:#112949}h2{color:#076a67;border-top:2px solid #deebea;padding-top:24px;margin-top:50px;font-size:24px}h3{font-size:18px;margin-top:36px}section{overflow-x:auto}table{border-spacing:0;width:100%;min-width:740px}th,td{padding:11px 12px;text-align:left;font-size:14px;border-bottom:1px solid #e0eded}th{color:white;background:#173555}tr:nth-child(even){background:#f2f9f9}code{font:14px/1.7 Consolas,monospace;color:#006257}pre{background:#122d44;white-space:pre-wrap;overflow-wrap:anywhere;padding:17px;border-radius:8px}pre code{color:#e7f4fa}nav{display:flex;flex-wrap:wrap;gap:9px}a{color:#076a67;background:#eff8f7;text-decoration:none;border-radius:4px;padding:5px 12px}@media print{nav{display:none}h2,h3{break-after:avoid}pre,tr{break-inside:avoid}pre code{color:#162e44}table{min-width:0}td,th{padding:4px}}</style></head><body><header>RCOLA　/　VIDEO API　·　13 MODELS</header><h1>Rcola 视频 API 与 Agent 接入指南</h1><nav><a href="#p0">1. 安装与使用</a><a href="#p1">2. 自然语言示例</a><a href="#p2">3. 命令行操作</a><a href="#p3">4. HTTP 接口</a><a href="#p4">5. 常见问题</a></nav>
+<p>本版覆盖 13 个对外模型 ID。<strong>安装一个 Skill 即可选用多个模型，但各自的密钥分组和权限仍然生效。</strong> 可灵与 Muse 目前为试用适配；请求通过客户端检查不代表已验证真实出片。表中价格为分组倍率 1 时的估算，个人折扣及最终扣费以站点为准。</p>
+<h2 id="p0">1. 安装与使用</h2>
+<p>解压后将完整的 <code>rcola-video-generation</code> 文件夹放到 Agent 的 skills 目录。例如 Codex 可放在用户目录下的 <code>.codex/skills/</code>，重新加载客户端。Python 3.10 及以上，无需安装第三方库。在运行 Agent 的环境设置 <code>RCOLA_API_KEY</code>，或者在 Skill 文件夹新建本机专用 <code>.env</code>，写 <code>RCOLA_API_KEY=你的站点密钥</code>。不要把 <code>.env</code> 发给别人。</p>
+<p>在 Rcola 选择对应分组创建密钥。若密钥被限定模型，还需要勾选目标型号。切换分组后请重新运行 <code>models</code>。直接使用 HTTP 接口无需安装 Skill。</p>
+<section><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>型号</th>
+<th>默认参数</th>
+<th>可选规格</th>
+<th>标准单价（美元额度）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seedance视频分组</td>
+<td><code>seedance2.0-A</code></td>
+<td>4 秒 480p</td>
+<td>4–15 秒；480p / 720p / 1080p</td>
+<td>0.36 / 0.60 / 1.10（视频参考 1.44）</td>
+</tr>
+<tr>
+<td>seedance视频分组</td>
+<td><code>seedance2.5-A</code></td>
+<td>4 秒 480p</td>
+<td>4–30 秒；480p / 720p / 1080p / 4k</td>
+<td>0.42 / 0.78 / 1.20（视频 1.68）/ 2.91（视频 4.08）</td>
+</tr>
+<tr>
+<td>seedance视频分组</td>
+<td><code>seedance2.6-A</code></td>
+<td>4 秒 720p</td>
+<td>4–30 秒；720p / 1080p / 4k</td>
+<td>普通 0.68 / 2.10 / 3.26；视频 0.84 / 2.64 / 4.08</td>
+</tr>
+<tr>
+<td>seedance视频分组</td>
+<td><code>seedance2.6-flash-A</code></td>
+<td>4 秒 720p</td>
+<td>4–30 秒；720p / 1080p</td>
+<td>普通 0.24 / 0.60；视频 0.30 / 0.75</td>
+</tr>
+<tr>
+<td>happywan</td>
+<td><code>happywan</code></td>
+<td>4 秒 480p</td>
+<td>4–45 秒；480p / 720p / 1080p</td>
+<td>0.18 / 0.33 / 0.55</td>
+</tr>
+<tr>
+<td>happywan</td>
+<td><code>happywan-nv</code></td>
+<td>4 秒 480p</td>
+<td>同上；不支持视频参考</td>
+<td>0.09 / 0.27 / 0.41</td>
+</tr>
+<tr>
+<td>happywan</td>
+<td><code>happywan-fixed-nv</code></td>
+<td>4 秒 480p</td>
+<td>同上；不支持视频参考</td>
+<td><strong>按条</strong> 4.30 / 9.00 / 16.00</td>
+</tr>
+<tr>
+<td>minimaxh3</td>
+<td><code>xysnai-minimax-h3</code></td>
+<td>4 秒 480p</td>
+<td>4–15 秒；480p / 720p / 1080p / 2K / 4K</td>
+<td>0.08 / 0.12 / 0.22 / 0.28 / 0.35</td>
+</tr>
+<tr>
+<td>万相视频</td>
+<td><code>wan3.0</code></td>
+<td>5 秒 720p</td>
+<td>5–30 秒；480p / 720p / 1080p</td>
+<td>0.45 / 0.80 / 1.60</td>
+</tr>
+<tr>
+<td>可灵视频</td>
+<td><code>kling4.5-A</code></td>
+<td>5 秒 480p</td>
+<td>试用脚本仅 5 秒、16:9；480p / 1080p</td>
+<td>0.28 / 0.80</td>
+</tr>
+<tr>
+<td>Muse视频</td>
+<td><code>muse-video-2.0-A</code></td>
+<td>5 秒 720p</td>
+<td>试用脚本仅 5 秒、16:9</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>Muse视频</td>
+<td><code>muse-video-2.0-edit-A</code></td>
+<td>需指定原片秒数</td>
+<td>试用脚本 720p、16:9，需一段视频</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>Muse视频</td>
+<td><code>muse-video-2.0-extend-A</code></td>
+<td>需指定新增秒数</td>
+<td>试用脚本 720p、16:9，需一段视频</td>
+<td>0.06</td>
+</tr>
+</tbody>
+</table></section>
+<p>除固定按条版，预估费用为单价乘以指定秒数。试用脚本限制是保守的客户端策略，并非已实测的完整平台边界。Muse 编辑和延长设置了 1–30 秒的本地保护范围，服务端实际接受范围尚待确认。</p>
+<h2 id="p1">2. 自然语言示例</h2>
+<blockquote>
+<p>用 Rcola 视频 Skill，使用 SD2.6 Flash，参考这张照片生成 8 秒、720p、9:16 的视频。镜头缓慢向前推进，保留原图色调。先告诉我估价，提交一次并下载 MP4。</p>
+<p>用万相 3.0 参考本地照片和我提供的音频，生成 10 秒横屏视频，下载到当前文件夹。</p>
+<p>继续查询我给出的任务 ID，完成后只下载原任务，不重新生成。</p>
+</blockquote>
+<h2 id="p2">3. 命令行操作</h2>
+<p>以下命令在解压后的 Skill 根目录运行。<code>--dry-run</code> 只校验参数和估价，输出会隐藏提示词和素材地址。本地素材路径需真实存在。<strong>去掉该参数才会产生真实上传和生成请求</strong>。同一个需求不要重复提交。</p>
+<pre><code class="language-powershell">python scripts/video.py models
+python scripts/video.py generate --model seedance2.6-flash-A --prompt '山谷清晨，镜头缓缓推进' --seconds 8 --ratio 9:16 --out valley.mp4 --dry-run
+python scripts/video.py generate --model wan3.0 --prompt '跟随节奏轻轻转身' --seconds 10 --image ./photo.jpg --audio ./beat.mp3 --dry-run
+python scripts/video.py generate --model happywan-fixed-nv --seconds 20 --resolution 1080p --prompt '晚霞映照街道' --dry-run
+python scripts/video.py generate --model xysnai-minimax-h3 --seconds 6 --resolution 720p --ratio 9:16 --image ./photo.jpg --prompt '沿街向前移动' --dry-run
+python scripts/video.py generate --model seedance2.5-A --mode extend --video ./original.mp4 --seconds 5 --resolution 720p --prompt '从片尾延长 5 秒' --dry-run
+python scripts/video.py generate --model muse-video-2.0-edit-A --video ./original.mp4 --seconds 6 --prompt '把蓝色汽车改为红色' --dry-run
+python scripts/video.py generate --model kling4.5-A --resolution 1080p --prompt '暮色中的高山' --dry-run
+</code></pre>
+<p>可灵和 Muse 未做真实付费验证，实提还需 <code>--experimental</code>。只提交不等待可加 <code>--submit-only</code>。生成后自动保存回执，例如 <code>valley.task.json</code>；它不含密钥、提示词或参考素材链接。等待上限默认 3600 秒，可用 <code>--timeout</code> 指定；轮询约每 8 秒一次。下载超时 300 秒，临时错误最多尝试 3 次。<code>resume</code> 默认在当前工作目录恢复原文件名，也可以指定 <code>--out</code>。</p>
+<pre><code class="language-powershell">python scripts/video.py status '原任务ID'
+python scripts/video.py wait '原任务ID' --out recovered.mp4
+python scripts/video.py resume ./valley.task.json --out valley-recovered.mp4
+python scripts/video.py download '原任务ID' --out saved.mp4
+</code></pre>
+<h2 id="p3">4. HTTP 接口</h2>
+<p>根地址 <code>https://api.rcolaapi.top</code>。所有接口都使用 <code>Authorization: Bearer &lt;Rcola API Key&gt;</code>。服务端保管密钥。密钥不要写入浏览器前端或分享链接。</p>
+<section><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/v1/models</code></td>
+<td>查询可用模型</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/media/upload</code></td>
+<td>multipart 表单 <code>file</code> 上传一项素材，取响应的 <code>url</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/videos</code></td>
+<td>JSON 创建任务，立即保存 <code>id</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/videos/{id}</code></td>
+<td>轮询 <code>queued</code>、<code>in_progress</code>、<code>completed</code>、<code>failed</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/videos/{id}/content</code></td>
+<td>完成后认证下载 MP4，不是匿名分享地址</td>
+</tr>
+</tbody>
+</table></section>
+<h3>万相图片和音频参考</h3>
+<p><code>wan3.0</code> 使用整数秒，最多 10 张图和 5 段音频，不接受普通视频参考。<code>ratio</code> 与 <code>aspect_ratio</code>、<code>duration</code> 与 <code>seconds</code> 分别选一种即可。同一对参数同时传入时值必须一致。下例替换成自己的素材直链。</p>
+<pre><code class="language-json">{&quot;model&quot;:&quot;wan3.0&quot;,&quot;prompt&quot;:&quot;参考画面进行稳定运镜&quot;,&quot;seconds&quot;:10,&quot;resolution&quot;:&quot;720p&quot;,&quot;aspect_ratio&quot;:&quot;16:9&quot;,&quot;references&quot;:[{&quot;type&quot;:&quot;image&quot;,&quot;role&quot;:&quot;reference_image&quot;,&quot;source&quot;:&quot;https://media.example.org/scene.png&quot;},{&quot;type&quot;:&quot;audio&quot;,&quot;role&quot;:&quot;reference_audio&quot;,&quot;source&quot;:&quot;https://media.example.org/sound.mp3&quot;}]}
+</code></pre>
+<h3>Seedance 与 HappyWan</h3>
+<p>普通参考使用 <code>references</code>，每项为 <code>type</code>、<code>role: reference</code> 和 <code>source</code>。SD2.0 最多 9 图、3 视频、3 音频，合计 12；SD2.5 和 2.6 标准版最多 30/10/10；2.6 Flash 最多 10/5/5。HappyWan 最多 50/10/10，NV 两款不允许输入视频。CLI 可重复指定 <code>--image</code>、<code>--audio</code>、<code>--video</code>，每项可用本地文件或公网可读 HTTPS 直链。</p>
+<pre><code class="language-json">{&quot;model&quot;:&quot;seedance2.6-flash-A&quot;,&quot;prompt&quot;:&quot;山谷日出&quot;,&quot;seconds&quot;:4,&quot;resolution&quot;:&quot;720p&quot;,&quot;aspect_ratio&quot;:&quot;16:9&quot;}
+</code></pre>
+<p>SD2.5、2.6 标准和 Flash 可使用 <code>task_mode: extend</code> 或 <code>edit</code>。只传一段视频，延长填新增秒数，编辑填原片秒数；不能混传图片、音频。示例为续拍 5 秒。</p>
+<pre><code class="language-json">{&quot;model&quot;:&quot;seedance2.5-A&quot;,&quot;prompt&quot;:&quot;从片尾平稳续拍&quot;,&quot;task_mode&quot;:&quot;extend&quot;,&quot;duration&quot;:5,&quot;resolution&quot;:&quot;720p&quot;,&quot;references&quot;:[{&quot;type&quot;:&quot;video&quot;,&quot;source&quot;:&quot;https://media.example.org/original.mp4&quot;}]}
+</code></pre>
+<h3>MiniMax H3</h3>
+<p>H3 用 <code>size</code>，不使用 <code>resolution</code>。脚本将三种常用分辨率转换为 <code>864x480</code>、<code>1376x768</code>、<code>1920x1088</code>，竖屏交换宽高；2K、4K 直接填 <code>2K</code>、<code>4K</code> 且不指定方向。脚本支持一张参考图。</p>
+<pre><code class="language-json">{&quot;model&quot;:&quot;xysnai-minimax-h3&quot;,&quot;prompt&quot;:&quot;湖面晨光&quot;,&quot;seconds&quot;:6,&quot;size&quot;:&quot;768x1376&quot;,&quot;input_reference&quot;:&quot;https://media.example.org/lake.jpg&quot;}
+</code></pre>
+<h3>可灵和 Muse（试用）</h3>
+<p>可灵只选择 480p 或 1080p。Muse 的编辑和延长通过独立模型 ID 选择，<strong>不要传 Seedance 的 task_mode</strong>。源视频使用 <code>references</code> 的 <code>video</code> 项。以下是网关插件接受的请求格式，实际出片能力仍需小额验证。</p>
+<pre><code class="language-json">{&quot;model&quot;:&quot;kling4.5-A&quot;,&quot;prompt&quot;:&quot;暮色中的高山&quot;,&quot;seconds&quot;:5,&quot;resolution&quot;:&quot;480p&quot;,&quot;aspect_ratio&quot;:&quot;16:9&quot;}
+</code></pre>
+<pre><code class="language-json">{&quot;model&quot;:&quot;muse-video-2.0-edit-A&quot;,&quot;prompt&quot;:&quot;更换车身颜色&quot;,&quot;seconds&quot;:6,&quot;resolution&quot;:&quot;720p&quot;,&quot;references&quot;:[{&quot;type&quot;:&quot;video&quot;,&quot;role&quot;:&quot;reference&quot;,&quot;source&quot;:&quot;https://media.example.org/source.mp4&quot;}]}
+</code></pre>
+<h2 id="p4">5. 常见问题</h2>
+<ul>
+<li>401 / 403：检查密钥是否启用以及任务归属。模型不可见时检查对应分组、密钥限制和额度。</li>
+<li>素材错误：使用无需登录的 HTTPS 直链，签名有效期需要覆盖排队和读取。CLI 每个本地素材保守限制为 100 MiB，H3 图片为 20 MiB，实际以站点限制为准。</li>
+<li>回执为 <code>preparing</code>：尚未调用生成接口。<code>submitting</code> 且没有 ID：结果不明确，先查任务历史，避免重复扣费。</li>
+<li>超过 60 分钟时，服务端任务仍可能继续。用原 ID 恢复。下载失败仅重试下载，不重新生成。不要把 300 秒下载超时当作生成时长上限。</li>
+<li>自建中转站需单独适配密钥、上传、异步任务 ID 映射和认证下载。本版 CLI 直连 Rcola；自建站不能把渠道密钥下发给终端用户。</li>
+</ul></body></html>

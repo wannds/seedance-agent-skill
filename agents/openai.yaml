@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rcola 视频生成"
+  short_description: "统一选择视频模型与参数，上传参考素材、生成、编辑、续查并下载 MP4"
+  default_prompt: "请用 $rcola-video-generation 先检查我的视频需求和预计费用，再按我确认的规格提交一次并保存任务回执。"
